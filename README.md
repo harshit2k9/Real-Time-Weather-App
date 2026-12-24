@@ -1,30 +1,35 @@
-# Python on Replit
+# Real-Time Weather App
 
-This is a template to get you started with Python on Replit. It's ready to go so you can just hit run and start coding!
+A Django application that accepts a city name, requests current weather from the OpenWeather API, and displays temperature, feels-like temperature, pressure, humidity, coordinates, and country information.
 
-## Running the repl
+## Run locally
 
-1. Setup a new secret environment variable (the lock icon) where the key is `SECRET_KEY` and the value is
-   a randomly generated token of 32 bits of randomnese. To generate such a token type this into the shell and hit Enter:
-```
-python
-import secrets
-secrets.token_urlsafe(32)
-```
-2. Hit run!
+This repository currently contains an older Django 3.2-era project configuration. Use a compatible Python environment while modernizing the dependency set.
 
-See this 1 minute video for a walkthrough: [https://www.loom.com/share/ecc4e738149f4d1db3bcff01758b3e71](https://www.loom.com/share/341b5574d12040fb9fcbbff150777f1c)
+1. Clone the repository and create/activate a virtual environment.
+2. Install Django: `python -m pip install "Django>=3.2,<4.0"`.
+3. Set the required environment variables:
+   - `SECRET_KEY`: a fresh, unpredictable Django secret.
+   - `OPENWEATHER_API_KEY`: your OpenWeather API key.
+   - `DJANGO_DEBUG=true` for local development only.
+   - `DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1` for local development; set your actual hostnames in deployment.
+4. Run `python manage.py migrate` and `python manage.py runserver`.
 
-## Installing packages
+Do not commit real API keys or Django secret keys. Any API key previously committed to a public repository should be rotated with its provider.
 
-To add packages to your repl, you can just import directly in the file you want to use the package in, and it will automatically be installed when you press the run button. Like below:
-```python
-import math
-import pandas as pd
-```
+## Configuration
 
-You could also install packages by using the Replit packager interface in the left sidebar.
+Settings are read from environment variables. Debug mode is off by default, allowed hosts default to local development hosts, and clickjacking protection uses `DENY`. Configure `DJANGO_ALLOWED_HOSTS` explicitly before deployment.
 
-## Help
+## Project structure
 
-If you need help you might be able to find an answer on our [docs](https://docs.replit.com) page. Feel free to report bugs and give us feedback [here](https://replit.com/support).# weatherlive
+- `django_project/` — Django project settings and URL configuration.
+- `main/views.py` — city lookup and OpenWeather API request.
+- `main/templates/main/index.html` — weather search form and result display.
+- `manage.py` — Django management entry point.
+
+## Important cleanup still required
+
+The repository history currently includes a local SQLite database, a virtual environment, Python bytecode/cache directories, and machine-specific dependency artifacts. Adding `.gitignore` does not remove already tracked files. Remove those generated artifacts from version control in a dedicated cleanup, regenerate a portable dependency lock, and review the SQLite file for personal or operational data before publishing.
+
+The project also needs automated tests for successful lookups, unknown cities, missing API configuration, provider errors, and timeouts. This change does not claim those tests have been run.
